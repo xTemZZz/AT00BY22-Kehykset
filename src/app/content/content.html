@@ -1,0 +1,47 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>{{ currentCategory()?.label }}</mat-card-title>
+    @if (!currentCategory()) {
+      <p>Kategoriaa ei löytynyt.</p>
+    }
+  </mat-card-header>
+
+  <mat-card-content>
+    <mat-form-field class="value-field">
+      <mat-label>Value</mat-label>
+      <input
+        matInput
+        type="number"
+        [min]="currentCategory()?.id === 'temperature' ? null : 0"
+        [(ngModel)]="value"
+      />
+      @if (value()) {
+        <button matSuffix matIconButton aria-label="Clear" (click)="value.set(0)">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>From</mat-label>
+      <mat-select [(ngModel)]="unit1">
+        @for (unit of currentCategory()?.units; track unit.id) {
+          <mat-option [value]="unit.id">{{ unit.name }} ({{ unit.label }})</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button matFab class="swap" aria-label="Swap button" (click)="swap()">
+      <mat-icon>swap_horiz</mat-icon>
+    </button>
+    <mat-form-field>
+      <mat-label>To</mat-label>
+      <mat-select [(ngModel)]="unit2">
+        @for (unit of currentCategory()?.units; track unit.id) {
+          <mat-option [value]="unit.id">{{ unit.name }} ({{ unit.label }})</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <p class="result">
+      {{ value() }} {{ unit1() }} = <b>{{ result() | number: '1.0-4' }}</b> {{ unit2() }}
+    </p>
+  </mat-card-content>
+</mat-card>

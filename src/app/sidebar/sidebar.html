@@ -1,0 +1,22 @@
+<mat-sidenav-container>
+  <mat-sidenav #sidenav mode="side" opened>
+    <mat-nav-list>
+      @for (category of categories; track category.id) {
+        <a
+          mat-list-item
+          [routerLink]="category.id"
+          routerLinkActive
+          #active="routerLinkActive"
+          [activated]="active.isActive"
+        >
+          <mat-icon matListItemIcon>{{ category.icon }}</mat-icon>
+          <span matListItemTitle>{{ category.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,7 @@
+.footer {
+  padding: 12px 24px;
+  background: var(--mat-sys-surface-container);
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+  text-align: center;
+}
