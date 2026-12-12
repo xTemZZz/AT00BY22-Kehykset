@@ -10,8 +10,6 @@
 
 Tavoittelen arvosanaa: **5**
 
-
-
 ---
 
 ## 2. Asennus ja käynnistys
@@ -275,7 +273,7 @@ tulos     = (perusarvo − to.offset) / to.factor
 perusarvo = 1200 × 1 + 0        = 1200 m
 tulos     = (1200 − 0) / 1000   = 1.2 km
 ```
-**Esimerkki 3:** 0 °C → °F
+**Esimerkki 2:** 0 °C → °F
 ```text
 perusarvo = 0 × 1 + 273.15                 = 273.15 K
 tulos     = (273.15 − 255.372) / (5/9)     = 17.778 / 0.5556  = 32 °F
@@ -321,6 +319,7 @@ Tyyleissä käytetään teeman mukana tulleita järjestelmämuuttujia (esim. `--
 ## 8. Toteuttamatta jääneet ominaisuudet 
 1. Viallisella URL:lla navigointi. Esimerkiksi jos antaa osoitteen localhost:4200/test, ainoa indikointi joka tulee ruudulle on, 'Kategoriaa ei löytynyt', mutta kortti on silti näkyvissä. (Arvoja ei pysty syöttämään).
 2. Valuuttakurssit ovat XE:n lukemia lokakuun lopulta/marraskuun alusta, joten ne eivät välttämättä ole enää paikkaansa pitäviä. 
+3. Tässä projektissa ei ole toteutettu yksikkötestejä.
 
 
 ---
